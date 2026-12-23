@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RepairReport</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="app.skipToContent"></a>
+
+<header class="site-header">
+  <div class="shell site-header__bar">
+    <p class="brand" data-i18n="app.name"></p>
+    <nav class="site-nav" aria-label="RepairReport">
+      <a class="button button--quiet" href="./index.html" data-i18n="nav.toForm"></a>
+    </nav>
+  </div>
+  <p class="prototype-notice" data-i18n="app.prototypeNotice"></p>
+</header>
+
+<main class="shell" id="main">
+  <!-- Only hardcoded sentence in the project: it has to survive a failed load of locales/de.json. -->
+  <p class="alert alert--error" id="boot-error" hidden>Die Texte konnten nicht geladen werden. Bitte laden Sie die Seite neu.</p>
+
+  <h1 class="page-title" data-i18n="inbox.title"></h1>
+  <p class="page-subtitle" data-i18n="inbox.intro"></p>
+  <p class="alert alert--info" data-i18n="inbox.localHint"></p>
+  <p class="alert" id="inbox-status" role="status" hidden></p>
+
+  <div class="inbox-layout">
+    <section class="card" aria-labelledby="list-heading">
+      <h2 id="list-heading" data-i18n="inbox.listTitle"></h2>
+      <p class="hint" id="report-count"></p>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p data-i18n="inbox.empty"></p>
+        <p data-i18n="inbox.emptyHint"></p>
+      </div>
+
+      <ul class="report-list" id="report-list"></ul>
+
+      <div class="actions">
+        <button type="button" class="button" id="clear-all" data-i18n="inbox.clearAll"></button>
+      </div>
+    </section>
+
+    <section class="card" id="detail-card" aria-labelledby="detail-heading" tabindex="-1">
+      <h2 id="detail-heading" data-i18n="inbox.overview"></h2>
+      <p class="hint" id="detail-placeholder" data-i18n="inbox.selectHint"></p>
+      <div id="detail-content"></div>
+      <div class="actions" id="detail-actions" hidden>
+        <button type="button" class="button" id="download-json" data-i18n="inbox.downloadJson"></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="./js/eingang.js"></script>
+</body>
+</html>

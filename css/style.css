@@ -1,0 +1,1052 @@
+/*
+ * RepairReport - Material 3 (Material You), light scheme, seed colour blue.
+ *
+ * Hand written: no component library, no web fonts, no external resources.
+ * The type scale, colour roles, shape scale, elevation and state layers follow
+ * the Material 3 specification; the font stack resolves to Roboto where the
+ * system provides it and to the platform UI font elsewhere.
+ */
+
+:root {
+  /* ---- Colour roles -------------------------------------------------- */
+  --md-primary: #0b57d0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+
+  --md-secondary: #44546f;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #d7e3f8;
+  --md-on-secondary-container: #0e1d2f;
+
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  /* Status colours for IW / OOW, outside the standard roles. */
+  --md-success: #146c2e;
+  --md-success-container: #c4eed0;
+  --md-on-success-container: #06270f;
+  --md-warning: #7d5300;
+  --md-warning-container: #ffdeab;
+  --md-on-warning-container: #271900;
+
+  --md-surface: #f8f9ff;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f2f3fa;
+  --md-surface-container: #eceef4;
+  --md-surface-container-high: #e6e8ee;
+  --md-surface-container-highest: #e1e2e9;
+  --md-on-surface: #191c20;
+  --md-on-surface-variant: #43474e;
+  --md-outline: #74777f;
+  --md-outline-variant: #c4c6d0;
+
+  /* ---- Shape --------------------------------------------------------- */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 999px;
+
+  /* ---- Elevation ----------------------------------------------------- */
+  --md-elevation-1: 0 1px 2px 0 rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15);
+  --md-elevation-2: 0 1px 2px 0 rgba(0, 0, 0, .3), 0 2px 6px 2px rgba(0, 0, 0, .15);
+
+  /* ---- State layers -------------------------------------------------- */
+  --md-state-hover: .08;
+  --md-state-focus: .1;
+  --md-state-pressed: .1;
+
+  /* ---- Motion -------------------------------------------------------- */
+  --md-motion-short: 150ms;
+  --md-motion-medium: 250ms;
+  --md-easing: cubic-bezier(.2, 0, 0, 1);
+
+  --md-font: system-ui, -apple-system, Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Class based `display` values must never beat the `hidden` attribute. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--md-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ *
+ * Type scale
+ * ------------------------------------------------------------------ */
+
+h1, h2, h3 { margin: 0; font-weight: 500; }
+
+.page-title {
+  margin: .5rem 0 .25rem;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  letter-spacing: 0;
+}
+
+.page-subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--md-on-surface-variant);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.card > h2 + .hint { margin-bottom: 1.5rem; }
+
+.card > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+}
+
+.summary-group > h3,
+.fieldset > legend {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: .009em;
+}
+
+.hint,
+.field__error,
+.file-item__size,
+.report-card__meta {
+  font-size: .8125rem;
+  line-height: 1.25rem;
+  letter-spacing: .03em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Layout
+ * ------------------------------------------------------------------ */
+
+.shell {
+  width: min(64rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+main { padding-block: 1.5rem 4rem; }
+
+.grid { display: grid; gap: 1rem; }
+.grid--2 { grid-template-columns: 1fr 1fr; }
+.grid--street { grid-template-columns: 3fr 1fr; }
+.grid--city { grid-template-columns: 1fr 2fr; }
+.grid--dates { grid-template-columns: 1fr 1fr 1.3fr; align-items: start; }
+
+@media (max-width: 48rem) {
+  .grid--2, .grid--street, .grid--city, .grid--dates { grid-template-columns: 1fr; }
+}
+
+/* Sections focused by script are not keyboard targets and need no focus ring. */
+[tabindex="-1"]:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Top app bar
+ * ------------------------------------------------------------------ */
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 10;
+  padding: .75rem 1rem;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: 0 0 var(--md-shape-md) 0;
+  font-weight: 500;
+}
+.skip-link:focus { left: 0; }
+
+.site-header { background: var(--md-surface-container); }
+
+.site-header__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  padding-block: .5rem;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  color: var(--md-on-surface);
+}
+
+.brand-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+}
+
+/* The shop stands next to the product name; the full profile opens on demand. */
+.brand-shop {
+  margin: 0;
+  color: var(--md-on-surface-variant);
+  font-size: .9375rem;
+  line-height: 1.5rem;
+}
+.brand-shop::before { content: "·"; margin-right: .75rem; }
+
+.site-nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+
+.prototype-notice {
+  margin: 0;
+  padding: .5rem 1rem;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: .8125rem;
+  line-height: 1.25rem;
+  letter-spacing: .03em;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ *
+ * Cards
+ * ------------------------------------------------------------------ */
+
+.card {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: var(--md-surface-container-lowest);
+  border-radius: var(--md-shape-md);
+  box-shadow: var(--md-elevation-1);
+}
+
+/* Filled cards carry no elevation. */
+.card--sender {
+  background: var(--md-surface-container-high);
+  box-shadow: none;
+}
+
+.card--success {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: none;
+}
+
+.fieldset {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--md-outline-variant);
+}
+.fieldset > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: .25rem;
+  padding: 0;
+  color: var(--md-on-surface-variant);
+}
+/* The floated legend must not pull the following content beside it. */
+.fieldset > legend + * { clear: both; }
+.fieldset::after { content: ""; display: table; clear: both; }
+
+/* A fieldset that carries the card's heading in its legend. */
+.fieldset--heading {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.fieldset--heading > legend {
+  margin-bottom: 1rem;
+  color: var(--md-on-surface);
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+}
+
+/* A fieldset that opens a card needs no separator line above it. */
+.card > h2 + .fieldset {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Outlined text fields
+ * ------------------------------------------------------------------ */
+
+.field { margin-bottom: 1.25rem; }
+
+.text-field {
+  position: relative;
+  display: block;
+}
+
+.text-field > input,
+.text-field > select,
+.text-field > textarea {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 1rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--md-on-surface);
+  background: transparent;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-xs);
+  transition: border-color var(--md-motion-short) var(--md-easing);
+}
+
+.text-field > select {
+  appearance: none;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+.text-field > textarea {
+  min-height: 7rem;
+  padding-top: 1.25rem;
+  resize: vertical;
+}
+
+/* The arrow of a select, drawn with borders so no asset is needed. */
+.text-field--select::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  top: 1.6rem;
+  width: .5rem;
+  height: .5rem;
+  border-right: 2px solid var(--md-on-surface-variant);
+  border-bottom: 2px solid var(--md-on-surface-variant);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.text-field > label {
+  position: absolute;
+  left: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 .25rem;
+  max-width: calc(100% - 1.5rem);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-lowest);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  pointer-events: none;
+  transition:
+    top var(--md-motion-short) var(--md-easing),
+    font-size var(--md-motion-short) var(--md-easing),
+    color var(--md-motion-short) var(--md-easing);
+}
+
+.text-field--area > label { top: 1.75rem; }
+
+/* Floated state: the label sits on the outline. */
+.text-field > input:focus + label,
+.text-field > input:not(:placeholder-shown) + label,
+.text-field > textarea:focus + label,
+.text-field > textarea:not(:placeholder-shown) + label,
+.text-field--select > select + label,
+.text-field--date > input + label {
+  top: 0;
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.text-field > input:focus,
+.text-field > select:focus,
+.text-field > textarea:focus {
+  outline: none;
+  border: 2px solid var(--md-primary);
+  padding: calc(1rem - 1px);
+}
+.text-field > textarea:focus { padding-top: calc(1.25rem - 1px); }
+.text-field > select:focus { padding-right: calc(3rem - 1px); }
+
+.text-field > input:focus + label,
+.text-field > select:focus + label,
+.text-field > textarea:focus + label { color: var(--md-primary); }
+
+.text-field > input:hover:not(:focus),
+.text-field > select:hover:not(:focus),
+.text-field > textarea:hover:not(:focus) { border-color: var(--md-on-surface); }
+
+/* Error state: colour, a heavier outline and the supporting text below. */
+.field--invalid .text-field > input,
+.field--invalid .text-field > select,
+.field--invalid .text-field > textarea {
+  border: 2px solid var(--md-error);
+  padding: calc(1rem - 1px);
+}
+.field--invalid .text-field--area > textarea { padding-top: calc(1.25rem - 1px); }
+.field--invalid .text-field > label { color: var(--md-error); }
+.field--invalid .fieldset > legend,
+.fieldset.field--invalid > legend { color: var(--md-error); }
+
+.required-mark { color: var(--md-error); margin-left: .125rem; }
+
+/* Supporting text */
+.hint {
+  margin: .25rem 0 0;
+  color: var(--md-on-surface-variant);
+}
+
+/* Supporting text of a text field lines up with the field's own padding. */
+.field:has(> .text-field) > .hint,
+.field:has(> .text-field) > .field__error,
+.field:has(> .text-field) > .supporting-row { padding-inline: 1rem; }
+
+.supporting-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.supporting-row > .hint { margin-top: .25rem; }
+
+.field__error {
+  display: flex;
+  gap: .375rem;
+  margin: .25rem 0 0;
+  color: var(--md-error);
+  font-weight: 500;
+}
+
+/* Shape cue next to the colour, so colour is never the only signal. */
+.field__error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: .125rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.counter { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ *
+ * Contact persons and who files the report
+ * ------------------------------------------------------------------ */
+
+.person-list {
+  list-style: none;
+  margin: .75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+
+.person-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: center;
+}
+
+/* Round icon button with a Material state layer, used for "remove". */
+.icon-button {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--md-on-surface-variant);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.icon-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-motion-short) var(--md-easing);
+}
+.icon-button:hover { color: var(--md-error); }
+.icon-button:hover::before { opacity: var(--md-state-hover); }
+.icon-button:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+
+.reporter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.reporter-row > .field { flex: 1 1 20rem; margin-bottom: 0; }
+.reporter-row > .button { margin-top: .375rem; }
+
+#reporter-new { margin-top: 1.5rem; }
+
+/* Narrow: the two names stack, the remove button spans both rows. */
+@media (max-width: 40rem) {
+  .person-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .person-row > .text-field:nth-child(1) { grid-area: 1 / 1 / 2 / 2; }
+  .person-row > .text-field:nth-child(2) { grid-area: 2 / 1 / 3 / 2; }
+  .person-row > .icon-button,
+  .person-row > span { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Selection controls
+ * ------------------------------------------------------------------ */
+
+.choice-group { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .5rem; }
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  min-height: 3rem;
+  padding: .75rem .25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+
+.choice input[type="checkbox"],
+.choice input[type="radio"] {
+  position: relative;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: .1875rem .25rem 0;
+  appearance: none;
+  background: transparent;
+  border: 2px solid var(--md-on-surface-variant);
+  cursor: pointer;
+  transition: border-color var(--md-motion-short) var(--md-easing),
+              background-color var(--md-motion-short) var(--md-easing);
+}
+
+.choice input[type="checkbox"] { border-radius: 2px; }
+.choice input[type="radio"] { border-radius: 50%; }
+
+/* State layer: a 40dp circle behind the control. */
+.choice input[type="checkbox"]::before,
+.choice input[type="radio"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-motion-short) var(--md-easing);
+}
+
+.choice:hover input::before { opacity: var(--md-state-hover); }
+.choice input:focus-visible::before { opacity: var(--md-state-focus); }
+
+.choice input[type="checkbox"]:checked,
+.choice input[type="radio"]:checked { border-color: var(--md-primary); }
+
+.choice input[type="checkbox"]:checked {
+  background: var(--md-primary);
+  color: var(--md-primary);
+}
+
+/* Checkmark drawn with two borders. */
+.choice input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: .25rem;
+  top: .0625rem;
+  width: .3125rem;
+  height: .625rem;
+  border: solid var(--md-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.choice input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .625rem;
+  height: .625rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--md-primary);
+}
+
+.choice input:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+.field--check { margin-bottom: .25rem; }
+
+/* The device flags sit in one row instead of a stack. */
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .25rem 2.5rem;
+}
+.field--check .hint { margin-left: 2.125rem; padding-inline: 0; }
+
+/* ------------------------------------------------------------------ *
+ * Buttons
+ * ------------------------------------------------------------------ */
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.actions--tight { margin-top: .75rem; }
+.actions--submit { margin-bottom: 2rem; }
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem 1.5rem;
+  font-family: inherit;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: .007em;
+  text-decoration: none;
+  color: var(--md-primary);
+  background: transparent;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-full);
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow var(--md-motion-short) var(--md-easing);
+}
+
+/* State layer */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-motion-short) var(--md-easing);
+}
+.button:hover::before { opacity: var(--md-state-hover); }
+.button:active::before { opacity: var(--md-state-pressed); }
+.button > * { position: relative; }
+
+.button--primary {
+  color: var(--md-on-primary);
+  background: var(--md-primary);
+  border-color: transparent;
+}
+.button--primary:hover { box-shadow: var(--md-elevation-1); }
+
+.button--quiet {
+  border-color: transparent;
+  padding-inline: 1rem;
+}
+
+.button--large {
+  min-height: 3.25rem;
+  padding-inline: 2rem;
+  font-size: 1rem;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.button[disabled] {
+  color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+  border-color: transparent;
+  cursor: progress;
+}
+.button[disabled]::before { opacity: 0; }
+
+.card--success .button--quiet,
+.card--success .button { color: var(--md-on-primary-container); }
+.card--success .button--primary {
+  color: var(--md-on-primary);
+  background: var(--md-primary);
+}
+
+/* ------------------------------------------------------------------ *
+ * Data lists
+ * ------------------------------------------------------------------ */
+
+.data-list {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  gap: .5rem 1.5rem;
+  margin: 0;
+}
+.data-list dt {
+  color: var(--md-on-surface-variant);
+  font-size: .8125rem;
+  line-height: 1.25rem;
+  letter-spacing: .03em;
+}
+.data-list dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 36rem) {
+  .data-list { grid-template-columns: 1fr; gap: 0; }
+  .data-list dd { margin-bottom: .75rem; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Warranty surface
+ * ------------------------------------------------------------------ */
+
+.warranty-box {
+  padding: 1rem;
+  background: var(--md-surface-container-high);
+  border-radius: var(--md-shape-md);
+}
+.warranty-box__label {
+  margin: 0 0 .25rem;
+  color: var(--md-on-surface-variant);
+  font-size: .75rem;
+  line-height: 1rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.warranty-box__status { margin: 0; font-size: 1rem; font-weight: 500; }
+.warranty-box__detail {
+  margin: .25rem 0 0;
+  font-size: .8125rem;
+  line-height: 1.25rem;
+  color: var(--md-on-surface-variant);
+}
+.warranty-box__reason {
+  margin: .5rem 0 0;
+  font-size: .8125rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.warranty-box--iw { background: var(--md-success-container); color: var(--md-on-success-container); }
+.warranty-box--iw .warranty-box__label,
+.warranty-box--iw .warranty-box__detail { color: inherit; opacity: .8; }
+
+.warranty-box--oow { background: var(--md-warning-container); color: var(--md-on-warning-container); }
+.warranty-box--oow .warranty-box__label,
+.warranty-box--oow .warranty-box__detail { color: inherit; opacity: .8; }
+
+/* ------------------------------------------------------------------ *
+ * Files
+ * ------------------------------------------------------------------ */
+
+/*
+ * File picker. The native control keeps the focus, the label association and the
+ * tab order, but it is transparent and covers the whole area; the visible pill
+ * carries the German text, because the browser's own button label would follow
+ * the browser's UI language.
+ */
+.file-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: .75rem 1rem;
+  background: var(--md-surface-container-low);
+  border: 1px dashed var(--md-outline);
+  border-radius: var(--md-shape-xs);
+}
+.file-field:hover { background: var(--md-surface-container); }
+
+.file-field > input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-field__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: .375rem 1.25rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--md-on-secondary-container);
+  background: var(--md-secondary-container);
+  border-radius: var(--md-shape-full);
+  pointer-events: none;
+}
+.file-field:hover .file-field__button { background: var(--md-primary-container); }
+.file-field:has(input:focus-visible) { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+.field--invalid .file-field { border-color: var(--md-error); border-width: 2px; }
+input[type="file"]:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+
+.field > label:not(.choice) {
+  display: block;
+  margin-bottom: .5rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+
+/* The three file pickers share one row and save vertical space. */
+.files-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 58rem) {
+  .files-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+.file-list,
+.summary-files,
+.attachment-list,
+.notice-list,
+.report-list {
+  list-style: none;
+  margin: .75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .5rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .5rem .75rem;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-md);
+}
+
+.file-item__thumb,
+.file-item__badge {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--md-shape-sm);
+}
+.file-item__thumb { object-fit: cover; background: var(--md-surface-container-high); }
+.file-item__badge {
+  display: grid;
+  place-items: center;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+.file-item__text { flex: 1 1 auto; min-width: 0; }
+.file-item__name { display: block; font-size: .875rem; font-weight: 500; overflow-wrap: anywhere; }
+.file-item__size { display: block; color: var(--md-on-surface-variant); }
+
+.callout {
+  margin: .75rem 0 0;
+  padding: .75rem 1rem;
+  border-radius: var(--md-shape-md);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+.callout--tv { background: var(--md-warning-container); color: var(--md-on-warning-container); }
+
+/* ------------------------------------------------------------------ *
+ * Banners
+ * ------------------------------------------------------------------ */
+
+.alert {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border-radius: var(--md-shape-md);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+.alert__title { margin: 0 0 .25rem; font-size: 1rem; font-weight: 500; }
+.alert p { margin: 0; }
+.alert--error { background: var(--md-error-container); color: var(--md-on-error-container); }
+.alert--warning { background: var(--md-warning-container); color: var(--md-on-warning-container); }
+.alert--success { background: var(--md-success-container); color: var(--md-on-success-container); }
+.alert--info { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
+.report-id__label {
+  margin: 1.5rem 0 .25rem;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .8;
+}
+.report-id {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Summary
+ * ------------------------------------------------------------------ */
+
+.summary-group { margin-bottom: 1.5rem; }
+.summary-group > h3 {
+  margin: 0 0 .75rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--md-outline-variant);
+  color: var(--md-on-surface-variant);
+}
+
+.notice-list li {
+  padding: .75rem 1rem;
+  background: var(--md-warning-container);
+  color: var(--md-on-warning-container);
+  border-radius: var(--md-shape-md);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ *
+ * Manufacturer inbox
+ * ------------------------------------------------------------------ */
+
+.inbox-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 61rem) {
+  .inbox-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 9fr); align-items: start; }
+}
+
+.report-card {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: .25rem;
+  padding: 1rem;
+  text-align: left;
+  font: inherit;
+  color: var(--md-on-surface);
+  background: var(--md-surface-container-low);
+  border: 1px solid transparent;
+  border-radius: var(--md-shape-md);
+  cursor: pointer;
+  overflow: hidden;
+}
+.report-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--md-on-surface);
+  opacity: 0;
+  transition: opacity var(--md-motion-short) var(--md-easing);
+}
+.report-card:hover::before { opacity: var(--md-state-hover); }
+.report-card > * { position: relative; }
+.report-card:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+
+.report-card[aria-current="true"] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: var(--md-primary);
+}
+
+.report-card__id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.report-card__meta { color: inherit; opacity: .85; }
+.report-card__row { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin-top: .25rem; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 .75rem;
+  border-radius: var(--md-shape-sm);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.badge--iw { background: var(--md-success-container); color: var(--md-on-success-container); }
+.badge--oow { background: var(--md-warning-container); color: var(--md-on-warning-container); }
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+}
+.empty-state p { margin: .25rem 0; }
+
+.attachment-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  align-items: center;
+}
+.attachment-item .file-item { flex: 1 1 16rem; }
+.attachment-item .button { min-height: 2.25rem; padding-inline: 1rem; }
+
+/* ------------------------------------------------------------------ *
+ * Motion
+ * ------------------------------------------------------------------ */
+
+@keyframes rr-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake { animation: rr-shake 350ms var(--md-easing); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

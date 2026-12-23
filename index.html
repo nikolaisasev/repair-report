@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RepairReport</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="app.skipToContent"></a>
+
+<header class="site-header">
+  <div class="shell site-header__bar">
+    <div class="brand-block">
+      <p class="brand" data-i18n="app.name"></p>
+      <p class="brand-shop" id="header-shop" hidden></p>
+    </div>
+    <nav class="site-nav" aria-label="RepairReport">
+      <button type="button" class="button button--quiet" id="profile-toggle" data-i18n="nav.profile"></button>
+      <a class="button button--quiet" href="./eingang.html" data-i18n="nav.toInbox"></a>
+    </nav>
+  </div>
+  <p class="prototype-notice" data-i18n="app.prototypeNotice"></p>
+</header>
+
+<main class="shell" id="main">
+  <!-- Only hardcoded sentence in the project: it has to survive a failed load of locales/de.json. -->
+  <p class="alert alert--error" id="boot-error" hidden>Die Texte konnten nicht geladen werden. Bitte laden Sie die Seite neu.</p>
+
+  <h1 class="page-title" data-i18n="app.formTitle"></h1>
+  <p class="alert" id="page-status" role="status" hidden></p>
+
+  <!-- ---------------------------------------------------------- Shop profile -->
+  <section class="card" id="profile-card" aria-labelledby="profile-heading">
+    <h2 id="profile-heading" data-i18n="profile.title"></h2>
+    <p class="hint" data-i18n="profile.intro"></p>
+    <p class="alert alert--warning" id="profile-required" hidden data-i18n="profile.required"></p>
+
+    <form id="profile-form" novalidate autocomplete="off">
+      <div class="field" data-field="profile.shopName">
+        <div class="text-field">
+          <input type="text" id="f-profile-shopName" aria-required="true" aria-describedby="e-profile-shopName" placeholder=" ">
+          <label for="f-profile-shopName"><span data-i18n="fields.shopName"></span><span class="required-mark" aria-hidden="true">*</span></label>
+        </div>
+
+        <p class="field__error" id="e-profile-shopName" hidden></p>
+      </div>
+
+      <fieldset class="fieldset" data-field="profile.contactPersons">
+        <legend data-i18n="profile.contactPersons"></legend>
+        <p class="hint" data-i18n="profile.contactPersonsHint"></p>
+        <ul class="person-list" id="profile-persons"></ul>
+        <div class="actions actions--tight">
+          <button type="button" class="button" id="profile-person-add" data-i18n="profile.addPerson"></button>
+        </div>
+        <p class="field__error" id="e-profile-contactPersons" hidden></p>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend data-i18n="profile.address"></legend>
+        <div class="grid grid--street">
+          <div class="field" data-field="profile.street">
+            <div class="text-field">
+              <input type="text" id="f-profile-street" aria-required="true" aria-describedby="e-profile-street" placeholder=" ">
+              <label for="f-profile-street"><span data-i18n="fields.street"></span><span class="required-mark" aria-hidden="true">*</span></label>
+            </div>
+
+            <p class="field__error" id="e-profile-street" hidden></p>
+          </div>
+          <div class="field" data-field="profile.houseNumber">
+            <div class="text-field">
+              <input type="text" id="f-profile-houseNumber" aria-required="true" aria-describedby="e-profile-houseNumber" placeholder=" ">
+              <label for="f-profile-houseNumber"><span data-i18n="fields.houseNumber"></span><span class="required-mark" aria-hidden="true">*</span></label>
+            </div>
+
+            <p class="field__error" id="e-profile-houseNumber" hidden></p>
+          </div>
+        </div>
+        <div class="grid grid--city">
+          <div class="field" data-field="profile.postalCode">
+            <div class="text-field">
+              <input type="text" id="f-profile-postalCode" inputmode="numeric" maxlength="5" aria-required="true" aria-describedby="e-profile-postalCode" placeholder=" ">
+              <label for="f-profile-postalCode"><span data-i18n="fields.postalCode"></span><span class="required-mark" aria-hidden="true">*</span></label>
+            </div>
+
+            <p class="field__error" id="e-profile-postalCode" hidden></p>
+          </div>
+          <div class="field" data-field="profile.city">
+            <div class="text-field">
+              <input type="text" id="f-profile-city" aria-required="true" aria-describedby="e-profile-city" placeholder=" ">
+              <label for="f-profile-city"><span data-i18n="fields.city"></span><span class="required-mark" aria-hidden="true">*</span></label>
+            </div>
+
+            <p class="field__error" id="e-profile-city" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend data-i18n="profile.communication"></legend>
+        <div class="grid grid--2">
+          <div class="field" data-field="profile.phone">
+            <div class="text-field">
+              <input type="tel" id="f-profile-phone" inputmode="tel" aria-required="true" aria-describedby="h-profile-phone e-profile-phone" placeholder=" ">
+              <label for="f-profile-phone"><span data-i18n="fields.phone"></span><span class="required-mark" aria-hidden="true">*</span></label>
+            </div>
+
+            <p class="hint" id="h-profile-phone" data-i18n="profile.phoneHint"></p>
+            <p class="field__error" id="e-profile-phone" hidden></p>
+          </div>
+          <div class="field" data-field="profile.email">
+            <div class="text-field">
+              <input type="email" id="f-profile-email" aria-required="true" aria-describedby="e-profile-email" placeholder=" ">
+              <label for="f-profile-email"><span data-i18n="fields.email"></span><span class="required-mark" aria-hidden="true">*</span></label>
+            </div>
+
+            <p class="field__error" id="e-profile-email" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="button button--primary" data-i18n="profile.save"></button>
+        <button type="button" class="button" id="profile-sample" data-i18n="profile.sampleData"></button>
+        <button type="button" class="button button--quiet" id="profile-cancel" data-i18n="profile.cancel" hidden></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ---------------------------------------------------------- Report form -->
+  <form id="report-form" novalidate autocomplete="off" hidden>
+    <p class="hint" data-i18n="common.requiredHint"></p>
+
+    <section class="card" aria-labelledby="reporter-heading">
+      <h2 id="reporter-heading" data-i18n="reporter.title"></h2>
+      <div class="field" data-field="submittedByPerson">
+        <div class="text-field">
+          <input type="text" id="f-reporter" list="reporter-options" placeholder=" " autocomplete="off"
+                 aria-required="true" aria-describedby="h-reporter e-reporter" data-manual="true">
+          <label for="f-reporter"><span data-i18n="reporter.label"></span><span class="required-mark" aria-hidden="true">*</span></label>
+        </div>
+        <datalist id="reporter-options"></datalist>
+        <p class="hint" id="h-reporter" data-i18n="reporter.hint"></p>
+        <p class="field__error" id="e-reporter" hidden></p>
+      </div>
+    </section>
+
+    <div class="alert alert--error" id="error-summary" role="alert" hidden>
+      <p class="alert__title" data-i18n="form.errorSummaryTitle"></p>
+      <p id="error-summary-count"></p>
+    </div>
+
+    <section class="card">
+      <fieldset class="fieldset fieldset--heading" data-field="deviceLocation">
+        <legend><span data-i18n="location.title"></span><span class="required-mark" aria-hidden="true">*</span></legend>
+        <div class="choice-group">
+          <label class="choice">
+            <input type="radio" name="deviceLocation" value="customer" id="f-location-customer" aria-describedby="e-deviceLocation">
+            <span data-i18n="location.customer"></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="deviceLocation" value="shop" id="f-location-shop" aria-describedby="e-deviceLocation">
+            <span data-i18n="location.shop"></span>
+          </label>
+        </div>
+        <p class="field__error" id="e-deviceLocation" hidden></p>
+      </fieldset>
+    </section>
+
+    <section class="card" id="contact-customer" aria-labelledby="contact-customer-heading" hidden>
+      <h2 id="contact-customer-heading" data-i18n="contact.customerTitle"></h2>
+      <div class="grid grid--2">
+        <div class="field" data-field="contact.firstName">
+          <div class="text-field">
+            <input type="text" id="f-contact-firstName" aria-required="true" aria-describedby="e-contact-firstName" placeholder=" ">
+            <label for="f-contact-firstName"><span data-i18n="fields.firstName"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-firstName" hidden></p>
+        </div>
+        <div class="field" data-field="contact.lastName">
+          <div class="text-field">
+            <input type="text" id="f-contact-lastName" aria-required="true" aria-describedby="e-contact-lastName" placeholder=" ">
+            <label for="f-contact-lastName"><span data-i18n="fields.lastName"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-lastName" hidden></p>
+        </div>
+      </div>
+      <div class="grid grid--street">
+        <div class="field" data-field="contact.street">
+          <div class="text-field">
+            <input type="text" id="f-contact-street" aria-required="true" aria-describedby="e-contact-street" placeholder=" ">
+            <label for="f-contact-street"><span data-i18n="fields.street"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-street" hidden></p>
+        </div>
+        <div class="field" data-field="contact.houseNumber">
+          <div class="text-field">
+            <input type="text" id="f-contact-houseNumber" aria-required="true" aria-describedby="e-contact-houseNumber" placeholder=" ">
+            <label for="f-contact-houseNumber"><span data-i18n="fields.houseNumber"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-houseNumber" hidden></p>
+        </div>
+      </div>
+      <div class="grid grid--city">
+        <div class="field" data-field="contact.postalCode">
+          <div class="text-field">
+            <input type="text" id="f-contact-postalCode" inputmode="numeric" maxlength="5" aria-required="true" aria-describedby="e-contact-postalCode" placeholder=" ">
+            <label for="f-contact-postalCode"><span data-i18n="fields.postalCode"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-postalCode" hidden></p>
+        </div>
+        <div class="field" data-field="contact.city">
+          <div class="text-field">
+            <input type="text" id="f-contact-city" aria-required="true" aria-describedby="e-contact-city" placeholder=" ">
+            <label for="f-contact-city"><span data-i18n="fields.city"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-city" hidden></p>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        <div class="field" data-field="contact.phone">
+          <div class="text-field">
+            <input type="tel" id="f-contact-phone" inputmode="tel" aria-required="true" aria-describedby="h-contact-phone e-contact-phone" placeholder=" ">
+            <label for="f-contact-phone"><span data-i18n="fields.phone"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="hint" id="h-contact-phone" data-i18n="contact.phoneHint"></p>
+          <p class="field__error" id="e-contact-phone" hidden></p>
+        </div>
+        <div class="field" data-field="contact.email">
+          <div class="text-field">
+            <input type="email" id="f-contact-email" aria-required="true" aria-describedby="e-contact-email" placeholder=" ">
+            <label for="f-contact-email"><span data-i18n="fields.email"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-contact-email" hidden></p>
+        </div>
+      </div>
+      <div class="field field--check" data-field="contact.testEmailDelivered">
+        <label class="choice">
+          <input type="checkbox" id="f-contact-testEmailDelivered" aria-describedby="h-contact-testEmail">
+          <span data-i18n="contact.testEmail"></span>
+        </label>
+        <p class="hint" id="h-contact-testEmail" data-i18n="contact.testEmailHint"></p>
+      </div>
+    </section>
+
+    <section class="card" id="contact-shop" aria-labelledby="contact-shop-heading" hidden>
+      <h2 id="contact-shop-heading" data-i18n="contact.shopTitle"></h2>
+      <p class="hint" data-i18n="contact.shopReadOnly"></p>
+      <dl class="data-list" id="contact-shop-data"></dl>
+    </section>
+
+    <section class="card" aria-labelledby="device-heading">
+      <h2 id="device-heading" data-i18n="device.title"></h2>
+
+      <div class="grid grid--2">
+        <div class="field" data-field="device.type">
+          <div class="text-field text-field--select">
+            <select id="f-device-type" aria-required="true" aria-describedby="e-device-type">
+            <option value="" data-i18n="device.typePlaceholder"></option>
+            <option value="WASHING_MACHINE" data-i18n="device.types.WASHING_MACHINE"></option>
+            <option value="REFRIGERATOR" data-i18n="device.types.REFRIGERATOR"></option>
+            <option value="TV" data-i18n="device.types.TV"></option>
+          </select>
+            <label for="f-device-type"><span data-i18n="device.type"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-device-type" hidden></p>
+        </div>
+        <div class="field" data-field="device.modelNumber">
+          <div class="text-field">
+            <input type="text" id="f-device-modelNumber" maxlength="30" aria-required="true" aria-describedby="h-device-modelNumber e-device-modelNumber" placeholder=" ">
+            <label for="f-device-modelNumber"><span data-i18n="device.modelNumber"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="hint" id="h-device-modelNumber" data-i18n="device.modelNumberHint"></p>
+          <p class="field__error" id="e-device-modelNumber" hidden></p>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="field" data-field="device.serialNumber">
+          <div class="text-field">
+            <input type="text" id="f-device-serialNumber" maxlength="12" aria-required="true" aria-describedby="h-device-serialNumber e-device-serialNumber" placeholder=" ">
+            <label for="f-device-serialNumber"><span data-i18n="device.serialNumber"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="hint" id="h-device-serialNumber" data-i18n="device.serialNumberHint"></p>
+          <p class="field__error" id="e-device-serialNumber" hidden></p>
+        </div>
+        <div class="field" data-field="device.errorCode" id="field-errorCode">
+          <div class="text-field">
+            <input type="text" id="f-device-errorCode" maxlength="3" aria-describedby="h-device-errorCode e-device-errorCode" placeholder=" ">
+            <label for="f-device-errorCode"><span data-i18n="device.errorCode"></span></label>
+          </div>
+
+          <p class="hint" id="h-device-errorCode" data-i18n="device.errorCodeHint"></p>
+          <p class="field__error" id="e-device-errorCode" hidden></p>
+        </div>
+      </div>
+
+      <div class="grid grid--dates">
+        <div class="field" data-field="device.purchaseDate">
+          <div class="text-field text-field--date">
+            <input type="date" id="f-device-purchaseDate" aria-required="true" aria-describedby="e-device-purchaseDate" placeholder=" ">
+            <label for="f-device-purchaseDate"><span data-i18n="device.purchaseDate"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          </div>
+
+          <p class="field__error" id="e-device-purchaseDate" hidden></p>
+        </div>
+        <div class="field" data-field="device.deliveryDate">
+          <div class="text-field text-field--date">
+            <input type="date" id="f-device-deliveryDate" aria-describedby="h-device-deliveryDate e-device-deliveryDate" placeholder=" ">
+            <label for="f-device-deliveryDate"><span data-i18n="device.deliveryDate"></span></label>
+          </div>
+
+          <p class="hint" id="h-device-deliveryDate" data-i18n="device.deliveryDateHint"></p>
+          <p class="field__error" id="e-device-deliveryDate" hidden></p>
+        </div>
+        <div class="warranty-box" id="warranty-box" aria-live="polite">
+          <p class="warranty-box__label" data-i18n="warranty.title"></p>
+          <p class="warranty-box__status" id="warranty-status"></p>
+          <p class="warranty-box__detail" id="warranty-detail"></p>
+          <p class="warranty-box__reason" id="warranty-reason" hidden></p>
+        </div>
+      </div>
+      <p class="hint" data-i18n="warranty.computedHint"></p>
+
+      <fieldset class="fieldset">
+        <div class="check-row">
+          <div class="field field--check" data-field="device.isDisplayUnit">
+            <label class="choice"><input type="checkbox" id="f-device-isDisplayUnit"><span data-i18n="device.isDisplayUnit"></span></label>
+          </div>
+          <div class="field field--check" data-field="device.isBStock">
+            <label class="choice"><input type="checkbox" id="f-device-isBStock"><span data-i18n="device.isBStock"></span></label>
+          </div>
+          <div class="field field--check" data-field="device.externalDamage">
+            <label class="choice"><input type="checkbox" id="f-device-externalDamage" aria-describedby="h-device-externalDamage"><span data-i18n="device.externalDamage"></span></label>
+            <p class="hint" id="h-device-externalDamage" data-i18n="device.externalDamageHint"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset" data-field="device.installation">
+        <legend><span data-i18n="device.installation"></span><span class="required-mark" aria-hidden="true">*</span></legend>
+        <div class="choice-group">
+          <label class="choice">
+            <input type="radio" name="installation" value="FREESTANDING" id="f-installation-free" aria-describedby="e-device-installation">
+            <span data-i18n="device.installations.FREESTANDING"></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="installation" value="BUILT_IN" id="f-installation-builtin" aria-describedby="e-device-installation">
+            <span id="installation-builtin-label"></span>
+          </label>
+        </div>
+        <p class="field__error" id="e-device-installation" hidden></p>
+      </fieldset>
+
+      <div class="field" data-field="remark">
+        <div class="text-field text-field--area">
+          <textarea id="f-remark" rows="4" maxlength="500" aria-required="true" aria-describedby="h-remark c-remark e-remark" placeholder=" "></textarea>
+          <label for="f-remark"><span data-i18n="device.remark"></span><span class="required-mark" aria-hidden="true">*</span></label>
+        </div>
+
+        <div class="supporting-row">
+          <p class="hint" id="h-remark" data-i18n="device.remarkHint"></p>
+          <p class="hint counter" id="c-remark" aria-live="polite"></p>
+        </div>
+        <p class="field__error" id="e-remark" hidden></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="files-heading">
+      <h2 id="files-heading" data-i18n="files.title"></h2>
+      <p class="hint" data-i18n="files.formats"></p>
+
+      <div class="files-grid">
+        <div class="field" data-field="attachments.proofOfPurchase">
+          <label for="f-proof"><span data-i18n="files.proofOfPurchase"></span><span class="required-mark" id="proof-required-mark" aria-hidden="true">*</span></label>
+          <div class="file-field">
+            <input type="file" id="f-proof" accept="application/pdf,image/jpeg,image/png" aria-describedby="h-proof h-proof-status e-proof">
+            <span class="file-field__button" aria-hidden="true" data-i18n="files.chooseOne"></span>
+          </div>
+          <p class="hint" id="h-proof" data-i18n="files.proofOfPurchaseHint"></p>
+          <p class="hint" id="h-proof-status"></p>
+          <ul class="file-list" id="list-proof"></ul>
+          <p class="field__error" id="e-proof" hidden></p>
+        </div>
+
+        <div class="field" data-field="attachments.problemPhotos">
+          <label for="f-photos"><span data-i18n="files.problemPhotos"></span><span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="file-field">
+            <input type="file" id="f-photos" multiple accept="application/pdf,image/jpeg,image/png" aria-describedby="h-photos h-photos-tv e-photos">
+            <span class="file-field__button" aria-hidden="true" data-i18n="files.choose"></span>
+          </div>
+          <p class="hint" id="h-photos" data-i18n="files.problemPhotosHint"></p>
+          <p class="callout callout--tv" id="h-photos-tv" data-i18n="files.tvHint" hidden></p>
+          <ul class="file-list" id="list-photos"></ul>
+          <p class="field__error" id="e-photos" hidden></p>
+        </div>
+
+        <div class="field" data-field="attachments.ratingPlate">
+          <label for="f-plate"><span data-i18n="files.ratingPlate"></span></label>
+          <div class="file-field">
+            <input type="file" id="f-plate" accept="image/jpeg,image/png" aria-describedby="h-plate e-plate">
+            <span class="file-field__button" aria-hidden="true" data-i18n="files.chooseOne"></span>
+          </div>
+          <p class="hint" id="h-plate" data-i18n="files.ratingPlateHint"></p>
+          <ul class="file-list" id="list-plate"></ul>
+          <p class="field__error" id="e-plate" hidden></p>
+        </div>
+      </div>
+
+      <div class="field field--check" data-field="warranty.paidRepairConsent" id="field-consent" hidden>
+        <label class="choice">
+          <input type="checkbox" id="f-consent" aria-describedby="h-consent e-consent">
+          <span data-i18n="consent.paidRepair"></span><span class="required-mark" aria-hidden="true">*</span>
+        </label>
+        <p class="hint" id="h-consent" data-i18n="consent.paidRepairHint"></p>
+        <p class="field__error" id="e-consent" hidden></p>
+      </div>
+    </section>
+
+    <div class="actions actions--submit">
+      <button type="submit" class="button button--primary button--large" id="submit-button" data-i18n="form.submit"></button>
+    </div>
+  </form>
+
+  <!-- ---------------------------------------------------------- Summary -->
+  <section class="card" id="summary-view" aria-labelledby="summary-heading" hidden tabindex="-1">
+    <h2 id="summary-heading" data-i18n="summary.title"></h2>
+    <p class="hint" data-i18n="summary.intro"></p>
+    <div id="summary-content"></div>
+    <p class="alert alert--error" id="summary-error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="button button--primary" id="summary-save" data-i18n="summary.save"></button>
+      <button type="button" class="button" id="summary-back" data-i18n="summary.back"></button>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- Success -->
+  <section class="card card--success" id="success-view" aria-labelledby="success-heading" hidden tabindex="-1">
+    <h2 id="success-heading" data-i18n="success.title"></h2>
+    <p data-i18n="success.intro"></p>
+    <p class="report-id__label" data-i18n="success.reportId"></p>
+    <p class="report-id" id="success-report-id"></p>
+    <p class="hint" id="success-copy-status" aria-live="polite"></p>
+    <div class="actions">
+      <button type="button" class="button" id="success-copy" data-i18n="success.copy"></button>
+      <button type="button" class="button button--primary" id="success-new" data-i18n="success.newReport"></button>
+      <a class="button" href="./eingang.html" data-i18n="success.toInbox"></a>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./js/form.js"></script>
+</body>
+</html>
